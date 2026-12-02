@@ -189,4 +189,6 @@ dotnet publish src/RightHandSessionStart.Console -c Release -r win-x64 -o publis
 dotnet publish src/RightHandSessionStart.Background -c Release -r win-x64 -o publish
 ```
 
-A tag `v*` builds, tests and publishes a release on GitHub Actions, with SHA-256 checksums and a provenance attestation.
+A tag `v*` builds, tests and publishes a release on GitHub Actions, with SHA-256 checksums and a provenance attestation,
+against the background-tools-lib commit pinned in `.github/workflows/release.yml`. **0.5.2** is a rebuild on 7390cd7
+(WinBackground and PyCompat at the version the other tools ship with); no behaviour of its own changes.
