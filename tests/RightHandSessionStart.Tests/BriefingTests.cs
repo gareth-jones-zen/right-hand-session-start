@@ -6,7 +6,7 @@ namespace RightHandSessionStart.Tests;
 /// <summary>right-hand-session-start on a temporary repo and settings, with a fake command runner.</summary>
 public sealed class BriefingTests : IDisposable
 {
-    private readonly string dir = Path.Combine(Path.GetTempPath(), "rhss-tests-" + Guid.NewGuid().ToString("N"));
+    private readonly string dir = TestTemp.NewFolder("briefing");
     private readonly Dictionary<string, Completed> outputs = new()
     {
         ["queue"] = new(0, "## preps (1)\n   (prep) Say which are ready.\n  [ab12cd34] 2026-11-18  prep  Ben's 1:1\n", ""),
@@ -74,16 +74,7 @@ public sealed class BriefingTests : IDisposable
         File.WriteAllText(Path.Combine(dir, "repo", "ledger.md"), "# Ledger\n\n## Open\n\n- one?\n- two?\n\n## Settled\n\n- old\n");
     }
 
-    public void Dispose()
-    {
-        try
-        {
-            Directory.Delete(dir, true);
-        }
-        catch (IOException)
-        {
-        }
-    }
+    public void Dispose() => TestTemp.Delete(dir);
 
     private (int Code, string Out, string Err) Run(string stdin, params string[] args)
     {
